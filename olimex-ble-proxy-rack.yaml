@@ -1,6 +1,15 @@
 packages:
   base: !include olimex-ble-proxy.yaml
 
+api:
+  custom_services: true
+
+external_components:
+  - source: github://finitelabs/control4-esphome@feat/ble-passkey-addon
+    components: [ble_passkey]
+
+ble_passkey:
+
 esphome:
   build_path: build/olimex-bluetooth-proxy-rack
   # Fan speed/direction restore fires on_speed_set/on_direction_set during

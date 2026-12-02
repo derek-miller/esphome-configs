@@ -12,6 +12,14 @@ ble_passkey:
 
 esphome:
   build_path: build/olimex-bluetooth-proxy-office
+  on_boot:
+    # Transmit stays nearly silent after a cold boot until the modulation is
+    # re-applied at runtime, which rewrites MDMCFG2, FREND0 and the PA table.
+    priority: -100
+    then:
+      - cc1101.set_modulation_type:
+          id: my_cc1101
+          value: ASK/OOK
 
 button:
   - platform: template

@@ -223,9 +223,7 @@ button:
       - delay: 5ms
       - remote_transmitter.transmit_raw:
           transmitter_id: rf_tx
-          # 0x55AA2AD5, captured from the RC2A1 remote with a Flipper (OOK, 433.92 MHz):
-          # 15.24 ms start pulse, 10.16 ms gap, 32 bits (1.02 ms mark; 1.01 ms space = 0,
-          # 2.03 ms = 1), closing mark, 21.28 ms gap between repeats.
+          # 0x55AA2AD5 (1.01 ms space = 0, 2.03 ms = 1)
           code: [15240, -10160, 1020, -1010, 1020, -2030, 1020, -1010,
                  1020, -2030, 1020, -1010, 1020, -2030, 1020, -1010,
                  1020, -2030, 1020, -2030, 1020, -1010, 1020, -2030,
@@ -248,9 +246,7 @@ button:
       - delay: 5ms
       - remote_transmitter.transmit_raw:
           transmitter_id: rf_tx
-          # 0x55AA2BD4, captured from the RC2A1 remote with a Flipper (OOK, 433.92 MHz):
-          # 15.24 ms start pulse, 10.16 ms gap, 32 bits (1.02 ms mark; 1.01 ms space = 0,
-          # 2.03 ms = 1), closing mark, 21.28 ms gap between repeats.
+          # 0x55AA2BD4 (1.01 ms space = 0, 2.03 ms = 1)
           code: [15240, -10160, 1020, -1010, 1020, -2030, 1020, -1010,
                  1020, -2030, 1020, -1010, 1020, -2030, 1020, -1010,
                  1020, -2030, 1020, -2030, 1020, -1010, 1020, -2030,

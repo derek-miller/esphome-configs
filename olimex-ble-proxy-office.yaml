@@ -3,6 +3,14 @@ packages:
 
 esphome:
   build_path: build/olimex-bluetooth-proxy-office
+  on_boot:
+    # Transmit stays nearly silent after a cold boot until the modulation is
+    # re-applied at runtime, which rewrites MDMCFG2, FREND0 and the PA table.
+    priority: -100
+    then:
+      - cc1101.set_modulation_type:
+          id: my_cc1101
+          value: ASK/OOK
 
 button:
   - platform: template
@@ -64,3 +72,222 @@ button:
           repeat:
             times: 2
             wait_time: 0s
+
+  - platform: template
+    name: Advent Calendar On
+    internal: true
+    id: button_advent_on
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_rc_switch_raw:
+          transmitter_id: rf_tx
+          code: '111111111111111100000001'
+          protocol: 1
+          repeat:
+            times: 5
+            wait_time: 0s
+
+  - platform: template
+    name: Advent Calendar Off
+    internal: true
+    id: button_advent_off
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_rc_switch_raw:
+          transmitter_id: rf_tx
+          code: '111111111111111100000011'
+          protocol: 1
+          repeat:
+            times: 5
+            wait_time: 0s
+
+  - platform: template
+    name: Advent Calendar Reset
+    id: button_advent_reset
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_rc_switch_raw:
+          transmitter_id: rf_tx
+          code: '111111111111111100000101'
+          protocol: 1
+          repeat:
+            times: 5
+            wait_time: 0s
+
+  - platform: template
+    name: Advent Calendar Date Minus
+    id: button_advent_date_minus
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_rc_switch_raw:
+          transmitter_id: rf_tx
+          code: '111111111111111100000111'
+          protocol: 1
+          repeat:
+            times: 5
+            wait_time: 0s
+
+  - platform: template
+    name: Advent Calendar Date Plus
+    id: button_advent_date_plus
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_rc_switch_raw:
+          transmitter_id: rf_tx
+          code: '111111111111111100001001'
+          protocol: 1
+          repeat:
+            times: 5
+            wait_time: 0s
+
+  - platform: template
+    name: Advent Calendar Timer On
+    internal: true
+    id: button_advent_timer_on
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_rc_switch_raw:
+          transmitter_id: rf_tx
+          code: '111111111111111100001101'
+          protocol: 1
+          repeat:
+            times: 5
+            wait_time: 0s
+
+  - platform: template
+    name: Advent Calendar Timer Off
+    internal: true
+    id: button_advent_timer_off
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_rc_switch_raw:
+          transmitter_id: rf_tx
+          code: '111111111111111100001111'
+          protocol: 1
+          repeat:
+            times: 5
+            wait_time: 0s
+
+  - platform: template
+    name: Advent Calendar House Lights On
+    internal: true
+    id: button_advent_house_lights_on
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_rc_switch_raw:
+          transmitter_id: rf_tx
+          code: '111111111111111100010011'
+          protocol: 1
+          repeat:
+            times: 5
+            wait_time: 0s
+
+  - platform: template
+    name: Advent Calendar House Lights Off
+    internal: true
+    id: button_advent_house_lights_off
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_rc_switch_raw:
+          transmitter_id: rf_tx
+          code: '111111111111111100010101'
+          protocol: 1
+          repeat:
+            times: 5
+            wait_time: 0s
+
+  - platform: template
+    name: Christmas Tree On
+    internal: true
+    id: button_christmas_tree_on
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_raw:
+          transmitter_id: rf_tx
+          # 0x55AA2AD5 (1.01 ms space = 0, 2.03 ms = 1)
+          code: [15240, -10160, 1020, -1010, 1020, -2030, 1020, -1010,
+                 1020, -2030, 1020, -1010, 1020, -2030, 1020, -1010,
+                 1020, -2030, 1020, -2030, 1020, -1010, 1020, -2030,
+                 1020, -1010, 1020, -2030, 1020, -1010, 1020, -2030,
+                 1020, -1010, 1020, -1010, 1020, -1010, 1020, -2030,
+                 1020, -1010, 1020, -2030, 1020, -1010, 1020, -2030,
+                 1020, -1010, 1020, -2030, 1020, -2030, 1020, -1010,
+                 1020, -2030, 1020, -1010, 1020, -2030, 1020, -1010,
+                 1020, -2030, 1020, -21280]
+          repeat:
+            times: 6
+            wait_time: 0s
+
+  - platform: template
+    name: Christmas Tree Off
+    internal: true
+    id: button_christmas_tree_off
+    on_press:
+      - lambda: 'id(my_cc1101).set_frequency(433920000);'
+      - delay: 5ms
+      - remote_transmitter.transmit_raw:
+          transmitter_id: rf_tx
+          # 0x55AA2BD4 (1.01 ms space = 0, 2.03 ms = 1)
+          code: [15240, -10160, 1020, -1010, 1020, -2030, 1020, -1010,
+                 1020, -2030, 1020, -1010, 1020, -2030, 1020, -1010,
+                 1020, -2030, 1020, -2030, 1020, -1010, 1020, -2030,
+                 1020, -1010, 1020, -2030, 1020, -1010, 1020, -2030,
+                 1020, -1010, 1020, -1010, 1020, -1010, 1020, -2030,
+                 1020, -1010, 1020, -2030, 1020, -1010, 1020, -2030,
+                 1020, -2030, 1020, -2030, 1020, -2030, 1020, -1010,
+                 1020, -2030, 1020, -1010, 1020, -2030, 1020, -1010,
+                 1020, -1010, 1020, -21280]
+          repeat:
+            times: 6
+            wait_time: 0s
+
+switch:
+  - platform: template
+    name: Advent Calendar House Lights
+    id: switch_advent_house_lights
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    turn_on_action:
+      - button.press: button_advent_house_lights_on
+    turn_off_action:
+      - button.press: button_advent_house_lights_off
+
+  - platform: template
+    name: Advent Calendar
+    id: switch_advent_calendar
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    turn_on_action:
+      - button.press: button_advent_on
+    turn_off_action:
+      - button.press: button_advent_off
+
+  - platform: template
+    name: Advent Calendar Timer
+    id: switch_advent_timer
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    turn_on_action:
+      - button.press: button_advent_timer_on
+    turn_off_action:
+      - button.press: button_advent_timer_off
+
+  - platform: template
+    name: Christmas Tree
+    id: switch_christmas_tree
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    turn_on_action:
+      - button.press: button_christmas_tree_on
+    turn_off_action:
+      - button.press: button_christmas_tree_off

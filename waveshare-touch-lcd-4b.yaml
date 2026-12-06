@@ -17,6 +17,7 @@ esphome:
   devices:
     - id: panel_button_2
       name: "Panel Button 2"
+      relation: via
 
 esp32:
   board: esp32-s3-devkitc-1
